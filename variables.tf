@@ -15,6 +15,9 @@ Optional:
         - roles_key (optional)
         - session_timeout_minutes (optional)
         - subject_key (optional)
+    - timeouts (block):
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -31,6 +34,10 @@ EOT
       roles_key               = optional(string)
       session_timeout_minutes = optional(number)
       subject_key             = optional(string)
+    }))
+    timeouts = optional(object({
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

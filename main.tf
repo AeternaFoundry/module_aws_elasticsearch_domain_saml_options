@@ -22,5 +22,13 @@ resource "aws_elasticsearch_domain_saml_options" "elasticsearch_domain_saml_opti
       subject_key             = saml_options.value.subject_key
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
